@@ -1,0 +1,36 @@
+Package: sashimi
+Title: SAlmon and alevin-fry Single-cell/bulk Handler for Indexing, Mapping and Import (via WSL)
+Version: 0.2.0
+Authors@R: person("T", role = c("aut", "cre"), email = "you@example.com")
+Description: Cross-platform wrapper around Salmon (bulk 'index' and 'quant')
+    and the alevin-fry single-cell toolchain (piscem mapping, alevin-fry
+    permit-list / collate / quant) for driving FASTQ quantification from an
+    R session (RStudio/Positron) on Windows 11, with the tools running
+    inside an Ubuntu-based Windows Subsystem for Linux (WSL). Falls back to
+    tools on PATH when running on Linux/macOS (or inside WSL itself).
+    Handles Windows-to-WSL path translation, conda/mamba discovery,
+    installation and updates, version and environment checks, per-run log
+    files, multithreading, concurrent per-sample jobs, decoy-aware index
+    construction, YAML-driven runs, alevinQC reports, and import of results via tximport (bulk) or Matrix
+    (single-cell).
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Imports:
+    parallel,
+    tools,
+    utils
+Suggests:
+    AnnotationHub,
+    ensembldb,
+    alevinQC,
+    rmarkdown,
+    yaml,
+    withr,
+    Matrix,
+    data.table,
+    processx,
+    tximport,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
