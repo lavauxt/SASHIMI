@@ -1,14 +1,12 @@
 <p align="center">
-  <img src="assets/logo.png" alt="SAHIMI logo" width="350"/>
+  <img src="assets/logo.png" alt="SASHIMI logo" width="350"/>
 </p>
 
-<h1 align="center">SAHIMI</h1>
+<h1 align="center">SASHIMI</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="GPL-3 License"/>
 </p>
-
-# sashimi
 
 **SASHIMI** = **SA**lmon & alevin-fry **S**ingle-cell/bulk **H**andler for **I**ndexing, **M**apping and **I**mport.
 The wrappers keep their names: `salmon()` (bulk) and `alevin()` (single-cell).
@@ -25,25 +23,9 @@ concurrently. It hands off to `tximport` (bulk) or `Matrix` (single-cell).
 If the tools are on `PATH` already (native Linux/macOS, or R running inside
 WSL), WSL is skipped and the same code runs unchanged.
 
-## Speed
-
-* **Index on WSL's disk (automatic).** Under WSL, an index that sits on a Windows
-  drive (`/mnt/c/...`) is copied once to `~/.cache/sashimi/index/` and loaded from
-  there; the copy is refreshed only when the index changes. Disable with
-  `options(sashimi.stage_index = FALSE)`. Use `stage_data()` to do the same for FASTQ
-  files and keep outputs under `\\wsl.localhost\...` as well when you can.
-* **`workers = "auto"`** (or `general: workers: auto`) overlaps samples: about one
-  job per 6 threads. Worth it for 3+ samples; each job holds its own index in RAM.
-* **Install `data.table`**: `import_alevin_fry_counts()` then reads the Matrix Market
-  file several times faster than `Matrix::readMM()`. Install `readr`/`vroom` too and
-  `tximport` reads `quant.sf` faster.
-* `gc_bias` and `seq_bias` (both on by default) add run time to `salmon quant`; set
-  them to `false` if you do not need the corrections.
-
 ## Requirements
 
-* Windows 11 with **WSL2** and an Ubuntu distro: `wsl --install -d Ubuntu`
-  (elevated terminal, then reboot).
+* Windows 11 with **WSL2** and an Linux distro like Ubuntu: `wsl --install -d Ubuntu`
 * R packages: `processx` (strongly recommended: live progress, safe argument
   quoting, clean interrupt), `Matrix` (single-cell import), `tximport` (bulk
   import), all optional-but-useful:
@@ -274,18 +256,6 @@ sample) or `<sample>/salmon_pipeline.log` (parallel). With `processx`
 installed, logs are written live, so they survive an R crash. Batch runs also
 print a per-sample mapping-rate table (from Salmon's `aux_info/meta_info.json`)
 and warn below `warn_below` percent.
-
-## Notes and limits
-
-* **Path translation** handles local drive letters (`C:/...`) and WSL's own disk
-  (`//wsl.localhost/<distro>/...`, `\\wsl$\...`). Other UNC shares aren't supported. Data under `/mnt/c` is slower than data on
-  WSL's own ext4 disk; for very large jobs consider copying inputs into WSL.
-* **Multiple distros**: `distro = "Ubuntu-24.04"` per call, or
-  `options(sashimi.distro = "Ubuntu-24.04")`.
-* Salmon flags that a given release doesn't list in `--help` (e.g. after CLI
-  changes) are dropped with a warning instead of crashing the run.
-* Interrupting R (Stop button) kills the WSL call; in parallel batches, check
-  `wsl -- ps aux | grep -E "salmon|piscem|alevin-fry"` for leftovers.
 
 ## Package layout
 
