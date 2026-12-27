@@ -1,3 +1,13 @@
+<p align="center">
+  <img src="assets/logo.png" alt="SAHIMI logo" width="350"/>
+</p>
+
+<h1 align="center">SAHIMI</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="GPL-3 License"/>
+</p>
+
 # sashimi
 
 **SASHIMI** = **SA**lmon & alevin-fry **S**ingle-cell/bulk **H**andler for **I**ndexing, **M**apping and **I**mport.
@@ -14,18 +24,6 @@ concurrently. It hands off to `tximport` (bulk) or `Matrix` (single-cell).
 
 If the tools are on `PATH` already (native Linux/macOS, or R running inside
 WSL), WSL is skipped and the same code runs unchanged.
-
-## What changed in 0.2.0 (read this if you used 0.1.0)
-
-* **Salmon 2.x is a Rust rewrite.** Its index format is new, so **indexes built
-  with Salmon 1.x must be rebuilt**; `run_salmon_quant()` now detects this and
-  tells you instead of failing inside Salmon. `salmon alevin` was removed:
-  single-cell work goes through **piscem + alevin-fry**, which this version adds.
-* New: `alevin-fry` / `piscem` support, `check_salmon()`,
-  `install_salmon_tools()` / `update_salmon_tools()`, `tool_version()`,
-  parallel `workers =` for batches, live streaming, richer logs,
-  mapping-rate summary, gzipped FASTA for decoy indexes.
-* `threads` now defaults to `NULL` = threads visible *inside WSL* (see below).
 
 ## Speed
 
